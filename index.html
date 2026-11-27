@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>전주 시드투딜 | 시연용 프로토타입</title>
+<style>
+:root{--blue:#1c63b7;--green:#1aaf6a;--orange:#f47216;--ink:#1d2430;--sub:#5d6675;--line:#e6e9ee;--bg:#f6f8fa}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--ink);background:#dfe4ea;line-height:1.6;word-break:keep-all}
+#app{max-width:480px;margin:0 auto;background:var(--bg);min-height:100vh;padding-bottom:84px}
+.demo{background:#262c36;color:#fff;font-size:11px;text-align:center;padding:5px 10px}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:12px 18px}
+header a{display:flex}header img{height:20px}
+header span{font-size:12px;color:var(--sub)}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);z-index:5;padding-bottom:env(safe-area-inset-bottom)}
+nav a{text-align:center;font-size:12px;color:var(--sub);text-decoration:none;padding:12px 0 14px;border-top:3px solid transparent}
+nav a.on{color:var(--blue);font-weight:700;border-top-color:var(--blue)}
+section{padding:28px 18px}
+section.white{background:#fff}
+h1{font-size:27px;line-height:1.35;letter-spacing:-.5px}
+h2{font-size:20px;margin-bottom:12px;letter-spacing:-.3px}
+h3{font-size:15px}
+.kicker{font-size:12px;font-weight:700;color:var(--orange);margin-bottom:4px}
+.muted{color:var(--sub);font-size:13px}
+.hero{background:linear-gradient(160deg,#1c63b7,#14818f 60%,#1aaf6a);color:#fff;padding:38px 22px 30px}
+.logo-card{background:#fff;border-radius:14px;padding:16px 18px;margin-bottom:18px}.logo-card img{display:block;width:100%}
+.hero p{font-size:14px;opacity:.95;margin-top:12px}
+.hero .date{display:inline-block;background:rgba(255,255,255,.18);border-radius:20px;padding:4px 12px;font-size:12px;margin-bottom:16px}
+.btn{display:block;width:100%;border:0;border-radius:12px;background:var(--orange);color:#fff;font:700 15px inherit;font-family:inherit;padding:14px;text-align:center;text-decoration:none;cursor:pointer}
+.btn.blue{background:var(--blue)}.btn.green{background:var(--green)}
+.btn.ghost{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}
+.btn.white{background:#fff;color:var(--blue)}
+.row{display:flex;gap:8px;margin-top:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:var(--bg);border-radius:12px;padding:12px 6px;text-align:center}
+.stat b{display:block;font-size:21px;color:var(--blue)}
+.stat span{font-size:11px;color:var(--sub)}
+.prog{display:block;text-decoration:none;color:inherit;border-left:5px solid var(--c)}
+.prog small{color:var(--c);font-weight:700}
+.step{display:flex;gap:12px;margin-bottom:12px;align-items:flex-start}
+.step em{font-style:normal;flex:none;width:58px;font-weight:800;color:var(--c);font-size:14px}
+.seeds{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seeds div{background:#f9f1e5;border-radius:14px;padding:12px;text-align:center;font-size:12px}
+.seeds img{width:100%;height:110px;object-fit:contain}
+.tabs{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto}
+.tabs button,.chip{flex:none;border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 14px;font:13px inherit;font-family:inherit;color:var(--sub);cursor:pointer}
+.tabs button.on,.chip.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.time{font-size:12px;font-weight:700;color:var(--green)}
+.talk{border-top:1px solid var(--line);margin-top:10px;padding-top:10px;font-size:13px}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px;margin-right:4px;background:#e8f0fa;color:var(--blue)}
+.tag.o{background:#fef0e4;color:#c85703}.tag.g{background:#e4f7ee;color:#0d7e4b}
+.booth{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.booth button{flex:none;border:0;border-radius:9px;background:var(--blue);color:#fff;font:700 13px inherit;font-family:inherit;padding:9px 13px;cursor:pointer}
+.booth p{font-size:12px;color:var(--sub)}
+label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
+input,select,textarea{width:100%;border:1px solid #cfd5de;border-radius:10px;padding:12px;font:15px inherit;font-family:inherit;background:#fff}
+textarea{min-height:76px;resize:vertical}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:10px 0}
+.check input{width:18px;height:18px;flex:none;margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.slots button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:10px 0;font:13px inherit;font-family:inherit;cursor:pointer}
+.slots button.on{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+.slots button:disabled{background:#eef0f3;color:#a8afba;cursor:default;text-decoration:line-through}
+dialog{border:0;border-radius:18px;padding:22px 18px;width:min(440px,94vw);max-height:88vh;margin:auto}
+dialog::backdrop{background:rgba(15,20,30,.55)}
+.done{text-align:center;padding:30px 10px}
+.done i{display:inline-flex;width:62px;height:62px;border-radius:50%;background:var(--green);color:#fff;font-size:32px;font-style:normal;align-items:center;justify-content:center;margin-bottom:14px}
+.notice{background:#eef3fa;border-radius:10px;padding:10px 12px;font-size:12px;color:#33507a;margin:10px 0}
+.total{display:flex;justify-content:space-between;font-weight:700;margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{width:78px;font-weight:700;color:var(--blue)}
+footer{padding:24px 18px;font-size:11px;color:var(--sub);text-align:center}
+</style>
+</head>
+<body>
+<div id="app">
+<div class="demo">공모전 시연용 프로토타입 · 실제 모집 아님 · 참여 기업·연사는 기획안 기준 · 입력 정보는 전송되지 않음</div>
+<header><a href="#home"><img src="logo.svg" alt="SEED to DEAL"></a><span>전주 시드투딜 2027</span></header>
+<main id="view"></main>
+<footer>주최 농촌진흥청 · 주관 전주관광재단 (기획안)<br>이화여자대학교 씨앗연구소 공모전 출품작</footer>
+<nav id="nav">
+<a href="#home">홈</a><a href="#program">프로그램</a><a href="#register">참가 신청</a><a href="#matching">매칭 예약</a><a href="#my">내 예약</a>
+</nav>
+</div>
+<dialog id="dlg"></dialog>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const KEY="s2d-demo";
+let st={reg:null,ws:null,books:[]};
+try{st=Object.assign(st,JSON.parse(sessionStorage.getItem(KEY))||{})}catch(e){}
+const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- 데이터 ---------- */
+const SCHEDULE={
+1:[["10:00–11:00","입장 및 등록",[]],
+["11:00–12:00","오프닝 · 개회식",[["전주기접놀이 공연","전북 무형문화재 · 야외 무대"]]],
+["13:00–13:30","기조연설: 농업은 사업이다",[["300만 원 비닐하우스에서 코스닥까지","김호연 우듬지팜 대표이사"]]],
+["13:30–14:45","패널 토론 · 주제 발표",[["농업 스타트업의 시작","강길모 퓨처커넥트 대표 · 김용현 긴트 대표 · 김영우 MYSC 선임컨설턴트 · 박재현 탭엔젤파트너스 대표"],["농부가 직접 파는 시대, 디지털 판로 개척기","한성윤 농촌디지털마케터 · 꿀에서 농장"]]],
+["15:00–16:45","주제 발표 · 토크콘서트",[["지속가능 농촌과 농업","우병준 한국농촌경제연구원 선임연구위원"],["전북 청년농 4인의 씨앗에서 거래까지","최우용 토이스토리 · 우성철 여름지기 · 김성준 라누벨스튜디오 · 김태현 늘솜농장 대표"]]],
+["17:00–18:00","저녁 만찬회",[]],
+["17:00–20:00","사업계획서 완성 워크숍",[["충무공홀","선발 청년농 40명 · 멘토 8명"]]]],
+2:[["09:00–11:00","워크숍 · 피칭대회",[["본선 8인 발표","발표 5분 + 질의응답 3분"]]],
+["12:00–13:15","주제 발표",[["감이 아닌 데이터로 짓는 농사","이혜림 농촌진흥청 스마트농업팀 연구관"],["시제품부터 판로까지, 가공·6차 산업화","김덕호 한국식품산업클러스터진흥원 이사장"]]],
+["13:30–14:45","주제 발표",[["맥도날드 '한국의 맛', 지역 농산물이 메뉴가 되기까지","백창호 한국맥도날드 메뉴개발팀 팀장"],["식물조직배양과 무병묘로 여는 우량 종묘의 시대","김연준 파이토리서치 대표"]]],
+["15:00–16:45","주제 발표 · 설명회",[["AI 로봇으로 높이는 농작업 효율","고원석 에스엔솔루션즈 대표"],["청년농 지원사업 소개","농촌진흥청 농촌지원정책과"]]],
+["17:00–19:00","폐회식 · 디너 갈라쇼",[["전주 지역 식재료 만찬 + 공연 3팀","전북특별자치도립국악원 · 퓨전국악밴드 JJP · 노야"]]]]};
+
+const BOOTHS=[
+["스마트팜","미드바르","흙 없이 안개로 양분을 주는 절수형 재배, 모듈형 '에어팜'"],
+["스마트팜","더블유엠어시","생육 환경 데이터를 확인하는 스마트팜 '더블유엠팜'"],
+["종자·농자재","NH농우바이오","채소 종자 개발 전문 기업"],
+["종자·농자재","파이토리서치","식물조직배양 기반 무병묘 생산"],
+["데이터·AI","에이오팜","AI 농산물 선별과 품질 데이터"],
+["데이터·AI","아이오크롭스","스마트팜 데이터 플랫폼과 온실 로봇"],
+["로봇·자율주행","긴트","기존 트랙터에 붙이는 자율주행 솔루션"],
+["로봇·자율주행","에스엔솔루션즈","AI 수확로봇과 자율주행 예초로봇"],
+["로봇·자율주행","TYM","트랙터 등 농기계와 자율주행 기술"],
+["식품","오리온","국산 감자 계약재배와 감자 가공식품"],
+["식품","오뚜기","국산 농산물 계약재배와 상생 프로젝트"],
+["식품","농심","청년농부 감자 계약재배 지원"],
+["식품","CJ제일제당","쌀·콩 등 원료 계약재배"],
+["외식·카페","한국맥도날드","국산 식재료로 만드는 '한국의 맛' 메뉴"],
+["외식·카페","엠즈씨드","카페 '폴 바셋' 운영"],
+["외식·카페","현대그린푸드","급식·외식용 산지 농산물 매입"],
+["정책·지원","농촌진흥청 청년농업인육성팀","지원사업 안내, 사업계획서·지원서 첨삭"],
+["정책·지원","농촌인적자원개발센터","농업인 교육과정 안내, 교육 경로 설계"],
+["정책·지원","농림수산식품교육문화정보원","영농정착지원사업, 5개년 영농계획서 첨삭"],
+["정책·지원","전주시농업기술센터","청년후계농 면접 준비, 전북·전주 지원사업"],
+["금융·보험","NH농협은행","후계농 육성자금·청년농 정책자금 대출"],
+["금융·보험","농림수산업자신용보증기금","담보 부족 청년농 신용보증"],
+["금융·보험","NH농협손해보험","농작물·가축재해보험, 농업인안전보험"],
+["금융·보험","한국농어촌공사 농지은행","농지 매물 조회, 선임대후매도 안내"]];
+const CATS=["전체",...new Set(BOOTHS.map(b=>b[0]))];
+
+function slots(from,to){const a=[];for(let m=from;m<to;m+=30)a.push(String(m/60|0).padStart(2,"0")+":"+String(m%60).padStart(2,"0"));return a}
+const SLOTS={1:slots(810,1020),2:slots(720,1020)};
+const DAY={1:"11.11(목)",2:"11.12(금)"};
+const taken=(i,d,n)=>(i*7+d*3+n*5)%6===0; /* 시연용 마감 표시 */
+
+/* ---------- 화면 ---------- */
+let day=1,cat="전체";
+const pages={
+home(){return `
+<div class="hero">
+ <div class="logo-card"><img src="logo.svg" alt="SEED to DEAL"></div>
+ <span class="date">2027. 11. 11(목) – 12(금) · 전주 왕의지밀</span>
+ <h1>10년 뒤 당신의 식탁은<br>누가 채우고 있을까요?</h1>
+ <p>청년농이 심은 씨앗(SEED)이 거래(DEAL)로 자라도록.<br>청년농의 성장과 비즈니스를 잇는 전주의 농생명 MICE, <b>전주 시드투딜</b>입니다.</p>
+ <div class="row"><a class="btn white" href="#register">참가 신청</a><a class="btn" href="#matching">매칭 예약</a></div>
+</div>
+<section class="white">
+ <div class="kicker">WHY</div><h2>씨앗은 혼자 자라지 않습니다</h2>
+ <div class="stats">
+  <div class="stat"><b>1.10%</b><span>40세 미만<br>농가 경영주 비중</span></div>
+  <div class="stat"><b>5.9점</b><span>영농기반 확보<br>애로 (10점 척도)</span></div>
+  <div class="stat"><b>5.8점</b><span>자금 확보<br>애로 (10점 척도)</span></div>
+ </div>
+ <p class="muted" style="margin-top:12px">기술·정책·산업의 자원과 청년농의 현장 수요가 따로 움직입니다. 시드투딜은 그 사이를 잇는 협력의 장입니다.</p>
+ <p class="muted" style="font-size:10px">출처: 국가데이터처 농림어업총조사(2025), 배균기 외(2021) 전라북도 청년창업농 실태조사</p>
+</section>
+<section>
+ <div class="kicker">PROGRAM</div><h2>이틀 동안 만나는 4가지</h2>
+ ${[["--blue","#program","01 컨퍼런스","경험·시장·기술·정책을 한자리에서 듣는다","기조연설 1 + 세션 10"],
+    ["--orange","#workshop","02 워크숍","사업계획서를 완성하고 기업 앞에서 발표한다","40명 선발 · 총상금 800만 원"],
+    ["--green","#matching","03 비즈니스 매칭","기업·금융기관과 1:1로 상담한다","30분 사전예약"],
+    ["--blue","#lounge","04 상생 라운지","고민을 나누고 사람을 잇는다","고민 하나 남기고, 팁 하나"]]
+   .map(([c,h,t,d,s])=>`<a class="card prog" style="--c:var(${c})" href="${h}"><small>${t}</small><h3>${d}</h3><div class="muted">${s} →</div></a>`).join("")}
+</section>
+<section class="white">
+ <div class="kicker">FLOW</div><h2>한 번의 흐름으로 이어집니다</h2>
+ ${[["--blue","행사 전","상담 희망 분야를 등록하고 30분 단위로 예약"],["--green","행사 당일","QR 체크인 후 컨퍼런스·워크숍·1:1 상담"],["--orange","행사 후","계약·기술이전·지원사업 선정까지 후속 추적"]]
+   .map(([c,a,b])=>`<div class="step" style="--c:var(${c})"><em>${a}</em><div class="muted">${b}</div></div>`).join("")}
+ <div class="stats" style="margin-top:18px">
+  <div class="stat"><b>200명</b><span>청년농·예비농<br>참가 목표</span></div>
+  <div class="stat"><b>36곳</b><span>기업·기관<br>참여 목표</span></div>
+  <div class="stat"><b>240건</b><span>1:1 상담<br>목표</span></div>
+ </div>
+</section>
+<section>
+ <div class="kicker">FOR YOU</div><h2>당신은 지금, 어떤 성장을 원하나요?</h2>
+ <div class="seeds">
+  <div><img src="seed.png" alt="무순"><b style="color:#1f4d1a">SEED</b><br>예비 청년농·3년 미만<br>사업계획서·정책·금융 상담</div>
+  <div><img src="deal.png" alt="방울토마토"><b style="color:#c2480c">DEAL</b><br>농사 3년 이상<br>비즈니스 매칭·판로 개척</div>
+ </div>
+</section>
+<section class="white">
+ <div class="kicker">VENUE</div><h2>전주 왕의지밀</h2>
+ <p class="muted">약 6,000평 한옥 단지, 객실 64실. 전통과 비즈니스 인프라가 공존하는 유니크베뉴입니다.</p>
+ <table style="margin-top:10px">
+  <tr><td>4F</td><td>훈민정음홀 · 기조연설, 컨퍼런스</td></tr>
+  <tr><td>3F</td><td>사임당홀 · 온라인 매칭<br>충무공홀 · 컨퍼런스, 워크숍</td></tr>
+  <tr><td>2F</td><td>대장금홀 · 오프라인 매칭</td></tr>
+  <tr><td>1F</td><td>등록 · 갤러리손 상생라운지 · 정음관 금융상담</td></tr>
+ </table>
+ <div class="row"><a class="btn" href="#register">참가 신청하기</a></div>
+</section>`},
+
+program(){return `
+<section>
+ <div class="kicker">PROGRAM</div><h2>행사 일정</h2>
+ <div class="tabs">${[1,2].map(d=>`<button class="${day==d?"on":""}" data-day="${d}">DAY ${d} · ${DAY[d]}</button>`).join("")}</div>
+ <div class="notice">비즈니스 매칭·금융 상담·상생 라운지는 ${day==1?"13:30–17:00":"12:00–17:00"} 상시 운영합니다.</div>
+ ${SCHEDULE[day].map(([t,n,talks])=>`<div class="card"><div class="time">${t}</div><h3>${n}</h3>${talks.map(([a,b])=>`<div class="talk"><b>${a}</b><div class="muted">${b}</div></div>`).join("")}</div>`).join("")}
+ <a class="btn blue" href="#workshop">워크숍 지원서 작성</a>
+</section>`},
+
+lounge(){return `
+<section>
+ <div class="kicker">NETWORKING LOUNGE</div><h2>상생 라운지</h2>
+ <p class="muted">1층 갤러리손 카페 · 참가자 전원 · 행사 시간 중 종일</p><br>
+ ${[["대화 카드 존","질문 카드와 제안 카드로 처음 만난 사람과 대화를 시작합니다."],["고민 연결 공간","고민 하나 남기고 팁 하나 가져가세요. 팁이 달린 카드는 '고민의 벽'에 전시합니다."],["지역 시식 코너","전주·완주 특산 다과와 무알콜 전통차를 맛보고 QR로 만납니다."],["휴식 공간","소파·테이블·스탠딩 좌석과 조용한 구역"],["커뮤니티","관심사별 대화 테이블, 연락처 교환 보드, 커뮤니티 QR"]]
+  .map(([a,b])=>`<div class="card"><h3>${a}</h3><div class="muted">${b}</div></div>`).join("")}
+</section>`},
+
+register(){
+ if(st.reg)return done("참가 신청이 완료되었습니다",`${esc(st.reg.name)} 님 · ${esc(st.reg.type)}<br>${st.reg.stay?"숙박 포함 50,000원":"숙박 미포함 무료"}<br><span class="muted">시연 화면이며 실제 접수·결제는 되지 않습니다.</span>`,`<a class="btn blue" href="#matching">상담 시간 예약하기</a>`);
+ return `
+<section>
+ <div class="kicker">REGISTRATION</div><h2>참가 신청</h2>
+ <div class="notice">시연용 화면입니다. 실제 개인정보를 넣지 말고 '예시로 채우기'를 눌러 주세요.</div>
+ <button class="btn ghost" data-fill="reg">예시로 채우기</button>
+ <form id="reg">
+  <label for="name">이름</label><input id="name" name="name" required>
+  <label for="phone">연락처</label><input id="phone" name="phone" type="tel" required placeholder="010-0000-0000">
+  <label for="email">이메일</label><input id="email" name="email" type="email" required>
+  <label for="type">참가 유형</label>
+  <select id="type" name="type" required><option value="">선택</option><option>예비 청년농</option><option>청년농 (3년 미만)</option><option>청년농 (3년 이상)</option><option>농업 관련 학과 대학생</option><option>기업·연구기관·공공기관</option></select>
+  <label for="stay">숙박</label>
+  <select id="stay" name="stay"><option value="0">숙박 미포함 (무료)</option><option value="1">왕의지밀 숙박 포함 (50,000원)</option></select>
+  <label class="check"><input type="checkbox" required>개인정보 수집·이용에 동의합니다 (행사 후 파기)</label>
+  <label class="check"><input type="checkbox" required>행사 촬영 및 홍보 활용에 동의합니다</label>
+  <div class="total"><span>참가비</span><span id="fee">무료</span></div>
+  <button class="btn">신청하기</button>
+ </form>
+</section>`},
+
+workshop(){
+ if(st.ws)return done("워크숍 지원서가 접수되었습니다",`${esc(st.ws.crop)} · ${esc(st.ws.region)}<br>서류 심사 후 40명을 선발합니다.<br><span class="muted">시연 화면이며 실제 접수되지 않습니다.</span>`,`<a class="btn blue" href="#my">내 신청 확인</a>`);
+ return `
+<section>
+ <div class="kicker">WORKSHOP</div><h2>나의 사업계획서 완성 워크숍</h2>
+ <div class="card"><table>
+  <tr><td>일시</td><td>11.11(목) 17:00–20:00<br>11.12(금) 09:00–11:00</td></tr>
+  <tr><td>인원</td><td>청년농 40명 선발 · 멘토 1명당 5명</td></tr>
+  <tr><td>심사</td><td>필요도 50 · 준비도 30 · 연계 의지 20</td></tr>
+  <tr><td>시상</td><td>1등 500만 · 2등 200만 · 3등 100만 원</td></tr>
+ </table></div>
+ <button class="btn ghost" data-fill="ws">예시로 채우기</button>
+ <form id="ws">
+  <label for="need">신청할 지원사업·정책자금</label><input id="need" name="need" required>
+  <label for="crop">작물</label><input id="crop" name="crop" required>
+  <label for="region">지역</label><input id="region" name="region" required>
+  <label for="method">영농 방식</label><select id="method" name="method" required><option value="">선택</option><option>노지</option><option>시설</option><option>스마트팜</option><option>축산</option></select>
+  <label for="story">사업 아이디어와 지원 동기</label><textarea id="story" name="story" required></textarea>
+  <label class="check"><input type="checkbox" required>양일 전체 일정에 참석할 수 있습니다</label>
+  <label class="check"><input type="checkbox" name="link">2일차 비즈니스 매칭·금융 상담을 예약할 의사가 있습니다</label>
+  <button class="btn">지원서 제출</button>
+ </form>
+</section>`},
+
+matching(){
+ const list=BOOTHS.map((b,i)=>[b,i]).filter(([b])=>cat=="전체"||b[0]==cat);
+ return `
+<section>
+ <div class="kicker">BUSINESS MATCHING</div><h2>1:1 매칭 예약</h2>
+ <p class="muted" style="margin-bottom:12px">상담할 곳을 고르고 30분 단위 시간을 선택하세요.</p>
+ <div class="tabs">${CATS.map(c=>`<button class="${cat==c?"on":""}" data-cat="${c}">${c}</button>`).join("")}</div>
+ ${list.map(([[c,n,d],i])=>`<div class="card booth"><div><span class="tag ${c=="식품"||c=="외식·카페"?"o":c=="정책·지원"||c=="금융·보험"?"g":""}">${c}</span><h3>${n}</h3><p>${d}</p></div><button data-book="${i}">예약</button></div>`).join("")}
+</section>`},
+
+my(){
+ const empty=!st.reg&&!st.ws&&!st.books.length;
+ return `
+<section>
+ <div class="kicker">MY PAGE</div><h2>내 예약</h2>
+ ${empty?`<div class="card muted">아직 신청 내역이 없습니다.</div><a class="btn" href="#register">참가 신청하기</a>`:""}
+ ${st.reg?`<div class="card"><span class="tag">참가 신청</span><h3>${esc(st.reg.name)} 님</h3><div class="muted">${esc(st.reg.type)} · ${st.reg.stay?"숙박 포함":"숙박 미포함"}</div></div>`:""}
+ ${st.ws?`<div class="card"><span class="tag o">워크숍 지원</span><h3>심사 대기</h3><div class="muted">${esc(st.ws.crop)} · ${esc(st.ws.region)} · ${esc(st.ws.method)}</div></div>`:""}
+ ${st.books.map((b,k)=>({b,k})).sort((x,y)=>(x.b.day+x.b.time).localeCompare(y.b.day+y.b.time)).map(({b,k})=>`<div class="card booth"><div><span class="tag g">${b.mode}</span><h3>${BOOTHS[b.i][1]}</h3><p>${DAY[b.day]} ${b.time} · ${place(b)}</p></div><button data-cancel="${k}">취소</button></div>`).join("")}
+ ${empty?"":`<button class="btn ghost" data-reset>시연 내용 초기화</button>`}
+</section>`}
+};
+const place=b=>BOOTHS[b.i][0]=="금융·보험"?"정음관":b.mode=="화상 상담"?"온라인 링크 발송":"대장금홀";
+const done=(t,d,btn)=>`<section><div class="card done"><i>✓</i><h2>${t}</h2><p>${d}</p></div>${btn}</section>`;
+
+/* ---------- 예약 창 ---------- */
+let pick;
+function drawDialog(){
+ const [c,n,d]=BOOTHS[pick.i];
+ $("#dlg").innerHTML=`
+ <span class="tag">${c}</span><h2>${n}</h2><p class="muted">${d}</p>
+ <label>날짜</label><div class="chips">${[1,2].map(x=>`<button class="chip ${pick.day==x?"on":""}" data-pday="${x}">${DAY[x]}</button>`).join("")}</div>
+ <label>상담 방식</label><div class="chips">${["현장 상담","화상 상담"].map(x=>`<button class="chip ${pick.mode==x?"on":""}" data-mode="${x}">${x}</button>`).join("")}</div>
+ <label>시간 (30분)</label><div class="slots">${SLOTS[pick.day].map((t,k)=>`<button data-time="${t}" class="${pick.time==t?"on":""}" ${taken(pick.i,pick.day,k)?"disabled":""}>${t}</button>`).join("")}</div>
+ <p class="notice" id="msg">${pick.msg||"취소선이 있는 시간은 마감입니다. (시연용 표시)"}</p>
+ <button class="btn green" data-confirm>${pick.time?pick.time+" 예약하기":"시간을 선택하세요"}</button>
+ <button class="btn ghost" data-close style="margin-top:8px">닫기</button>`;
+}
+
+/* ---------- 동작 ---------- */
+function render(top=true){
+ const p=location.hash.slice(1), page=pages[p]?p:"home";
+ $("#view").innerHTML=pages[page]();
+ const tab={workshop:"program",lounge:"home"}[page]||page;
+ $$("#nav a").forEach(a=>a.classList.toggle("on",a.hash=="#"+tab));
+ if(top)scrollTo(0,0);
+}
+addEventListener("hashchange",()=>{$("#dlg").close();render()});
+
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.day){day=+d.day;render(false)}
+ else if(d.cat){cat=d.cat;render(false)}
+ else if(d.book){pick={i:+d.book,day:1,mode:"현장 상담",time:null};drawDialog();$("#dlg").showModal()}
+ else if(d.pday){pick.day=+d.pday;pick.time=null;pick.msg="";drawDialog()}
+ else if(d.mode){pick.mode=d.mode;drawDialog()}
+ else if(d.time){pick.time=d.time;pick.msg="";drawDialog()}
+ else if("close" in d){$("#dlg").close()}
+ else if("confirm" in d){
+  if(!pick.time){pick.msg="먼저 상담 시간을 선택해 주세요.";return drawDialog()}
+  if(st.books.some(x=>x.day==pick.day&&x.time==pick.time)){pick.msg="같은 시간에 이미 예약한 상담이 있습니다.";return drawDialog()}
+  const {i,day:dd,time,mode}=pick;st.books.push({i,day:dd,time,mode});save();
+  $("#dlg").innerHTML=`<div class="done"><i>✓</i><h2>예약되었습니다</h2><p>${BOOTHS[i][1]}<br>${DAY[dd]} ${time} · ${mode}</p><p class="muted">시연 화면이며 실제 예약되지 않습니다.</p></div><a class="btn blue" href="#my">내 예약 보기</a><button class="btn ghost" data-close style="margin-top:8px">다른 상담 더 예약</button>`;
+ }
+ else if(d.cancel){st.books.splice(+d.cancel,1);save();render(false)}
+ else if("reset" in d){st={reg:null,ws:null,books:[]};save();render()}
+ else if(d.fill){
+  const v=d.fill=="reg"?{name:"홍길동",phone:"010-0000-0000",email:"demo@example.com",type:"청년농 (3년 미만)",stay:"1"}
+   :{need:"청년후계농 영농정착지원사업",crop:"딸기",region:"전북 전주",method:"스마트팜",story:"딸기 스마트팜을 준비하며 사업계획서를 완성하고 판로를 찾고 싶습니다."};
+  const f=$("#"+d.fill);Object.entries(v).forEach(([k,x])=>f.elements[k].value=x);
+  f.querySelectorAll("[type=checkbox]").forEach(c=>c.checked=true);fee();
+ }
+});
+function fee(){if($("#fee"))$("#fee").textContent=$("#stay").value=="1"?"50,000원":"무료"}
+document.addEventListener("change",e=>{if(e.target.id=="stay")fee()});
+document.addEventListener("submit",e=>{
+ e.preventDefault();const v=Object.fromEntries(new FormData(e.target));
+ if(e.target.id=="reg")st.reg={name:v.name,type:v.type,stay:v.stay=="1"};
+ else st.ws={crop:v.crop,region:v.region,method:v.method};
+ save();render();
+});
+render();
+</script>
+</body>
+</html>
